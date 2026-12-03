@@ -1,0 +1,100 @@
+{
+  "round": [
+    {
+      "id": "r1",
+      "station": "base",
+      "lap": 1,
+      "order": 3
+    },
+    {
+      "id": "r2",
+      "station": "peak",
+      "lap": 1,
+      "car": "C7",
+      "order": 3
+    },
+    {
+      "id": "r3",
+      "station": "base",
+      "lap": 2,
+      "order": 3
+    }
+  ],
+  "assign": [
+    {
+      "lap": 1,
+      "order": 3,
+      "car": "C7"
+    },
+    {
+      "lap": 2,
+      "order": 3,
+      "car": "C8"
+    }
+  ],
+  "rack": [
+    {
+      "id": "l1",
+      "kind": "latch",
+      "car": "C7",
+      "rack": "X1",
+      "long": true
+    },
+    {
+      "id": "l2",
+      "kind": "place",
+      "car": "C7",
+      "rack": "X1",
+      "board": "B1"
+    },
+    {
+      "id": "l3",
+      "kind": "pull-out",
+      "car": "C7",
+      "lap": 2
+    }
+  ],
+  "queue": [
+    {
+      "id": "q1",
+      "board": "B1",
+      "withOwner": true
+    },
+    {
+      "id": "q2",
+      "board": "B2",
+      "withOwner": false
+    }
+  ],
+  "arrive": [
+    {
+      "id": "a1",
+      "car": "C7",
+      "lap": 1,
+      "kind": "arrived"
+    },
+    {
+      "id": "a2",
+      "car": "C7",
+      "lap": 1,
+      "kind": "picked",
+      "board": "B1"
+    }
+  ],
+  "manifest": [
+    {
+      "car": "C7",
+      "lap": 1,
+      "kind": "boarded",
+      "owner": "P1",
+      "board": "B1"
+    },
+    {
+      "car": "C8",
+      "lap": 2,
+      "kind": "waiting",
+      "owner": "P2",
+      "board": "B2"
+    }
+  ]
+}
