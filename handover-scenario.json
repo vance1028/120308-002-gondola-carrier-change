@@ -1,0 +1,201 @@
+{
+  "context": {
+    "scenario": "同一个兼容厢回圈后只留一个长架。起站有一位乘客仍要求同行，另一位此前已经确认同程但可以在现场确认后改为另送。前一个被撤下检查的厢里可能仍有后者的板。两种办理都要以同一份实卸进站事实为起点，区分它现在能否被装进唯一长架、另一位乘客何时才能收到有效的下一次搭乘承诺。"
+  },
+  "contracts": [
+    {
+      "ticket": "A",
+      "owner": "A",
+      "board": "K1",
+      "sameCar": true,
+      "maySeparateAfterConsent": true
+    },
+    {
+      "ticket": "B",
+      "owner": "B",
+      "board": "K2",
+      "sameCar": true,
+      "maySeparateAfterConsent": false
+    }
+  ],
+  "before": [
+    {
+      "kind": "pulled-out",
+      "car": "D1",
+      "lap": 2,
+      "at": 31
+    },
+    {
+      "kind": "board-held",
+      "board": "K1",
+      "car": "D1",
+      "at": 32
+    },
+    {
+      "kind": "delivered-to-platform",
+      "board": "K1",
+      "at": 34
+    },
+    {
+      "kind": "arrived",
+      "car": "D2",
+      "lap": 3,
+      "at": 34,
+      "longRackSlots": 1
+    },
+    {
+      "kind": "compatible-latch",
+      "car": "D2",
+      "lap": 3,
+      "at": 34
+    },
+    {
+      "kind": "passenger-waiting",
+      "ticket": "B",
+      "at": 34
+    }
+  ],
+  "branches": [
+    {
+      "observed": [
+        [
+          35,
+          "B-accepts-lap-five",
+          "B",
+          "D2"
+        ],
+        [
+          36,
+          "actual-load-and-board",
+          "A",
+          "K1+lap3"
+        ],
+        [
+          44,
+          "terminal-actual-pickup",
+          "A",
+          "K1"
+        ],
+        [
+          48,
+          "actual-load-and-board",
+          "B",
+          "K2+lap5"
+        ],
+        [
+          52,
+          "terminal-actual-pickup",
+          "B",
+          "K2"
+        ]
+      ],
+      "expected": "A 实际同行，B 新圈才实领，旧圈板件归属保留。"
+    },
+    {
+      "observed": [
+        [
+          35,
+          "A-accepts-separate-carrier",
+          "A",
+          "K1"
+        ],
+        [
+          36,
+          "actual-load-and-board",
+          "B",
+          "K2+lap3"
+        ],
+        [
+          42,
+          "actual-separate-load",
+          "courier",
+          "K1"
+        ],
+        [
+          44,
+          "terminal-actual-pickup",
+          "B",
+          "K2"
+        ],
+        [
+          46,
+          "actual-separate-receipt",
+          "A",
+          "K1"
+        ],
+        [
+          48,
+          "new-long-rack-request-accepted",
+          "terminal",
+          "D2"
+        ]
+      ],
+      "expected": "A 签收后可走分开实送，B 原圈同行实领，A 晚于原期限取板，下圈槽位查到可另约。"
+    }
+  ],
+  "sharedOperationalFacts": {
+    "D2": {
+      "lap": 3,
+      "longRackSeats": 1,
+      "departs": 37,
+      "nextCompatibleLap": 5,
+      "nextDeparture": 48
+    },
+    "A": {
+      "board": "K1",
+      "canSeparateWithSignedReceipt": true,
+      "deadline": 45,
+      "separateCarrierAt": 42
+    },
+    "B": {
+      "board": "K2",
+      "requiresSameCar": true,
+      "alreadyConfirmedBy": 35,
+      "oldDeadline": 45,
+      "acceptsLaterLapBySignature": true
+    },
+    "bothBoards": {
+      "sameRackFit": true,
+      "nextPlatformActualReceiptRequired": true
+    }
+  },
+  "commonFollowup": [
+    [
+      34,
+      "actual-unload-and-handover",
+      "origin",
+      "K1"
+    ],
+    [
+      34,
+      "B-board-on-site",
+      "origin",
+      "K2"
+    ],
+    [
+      35,
+      "both-present-at-platform",
+      "operator",
+      "A+B"
+    ],
+    [
+      44,
+      "end-station-both-pickup-requests",
+      "terminal",
+      "A+B"
+    ],
+    [
+      48,
+      "late-lap-check-in",
+      "origin",
+      "D2"
+    ],
+    [
+      52,
+      "next-board-pickup-query",
+      "terminal",
+      "D2"
+    ]
+  ],
+  "sampleFormat": "同一组合成时钟。每条办理分别接收共同前序及 commonFollowup，数组为时间、动作、来源、对象、可选证据。"
+}
